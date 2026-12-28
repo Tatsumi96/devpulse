@@ -1,0 +1,30 @@
+# Données locales de l'outil (projets suivis, checklists, journaux)
+data/
+
+# Rust
+backend/target/
+
+# Node / Next.js
+node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+.pnpm-store/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Éditeurs et système
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Journaux
+*.log
+npm-debug.log*
+pnpm-debug.log*

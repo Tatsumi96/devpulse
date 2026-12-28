@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Thème sombre unique de DevPulse. Les couleurs de données viennent de la palette
+   validée (contraste >= 3:1 et séparation daltonisme sur la surface #11141b). */
+@theme {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-bg: #0a0c11;
+  --color-panel: #11141b;
+  --color-panel-2: #171b25;
+  --color-line: #232838;
+  --color-line-strong: #2f3548;
+  --color-text: #e7eaf2;
+  --color-muted: #9aa3b8;
+  --color-faint: #687089;
+  /* Couleur d'interface (focus, sélection, navigation) ; jamais pour une donnée. */
+  --color-accent: #a594ff;
+  --color-accent-soft: #a594ff1f;
+
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+  --color-series-4: #d28e05;
+  --color-series-5: #e24d8b;
+  --color-series-6: #0aac23;
+  --color-series-7: #9887ef;
+  --color-series-8: #eb6263;
+  --color-series-other: #5d6579;
+
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-critical: #dc3c3d;
+
+  --color-heat-0: #1a1f2b;
+  --color-heat-1: #0f4a96;
+  --color-heat-2: #1b64be;
+  --color-heat-3: #338ced;
+  --color-heat-4: #84b9f3;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at top, black 10%, transparent 70%);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
